@@ -2,8 +2,10 @@ version: 2
 
 models:
   - name: emprunteur
+    description: "Cleaned borrower data: types and dates corrected, missing values nulled, duplicates removed."
     columns:
       - name: id_emprunteur
+        description: "Unique identifier of the borrower."
         tests:
           - unique
           - not_null
@@ -19,8 +21,10 @@ models:
               field: cd_statut_emprunteur
 
   - name: pret
+    description: "Cleaned loan data: mixed date formats and number formats standardized, exact duplicate loans removed."
     columns:
       - name: id_pret
+        description: "Unique identifier of the loan."
         tests:
           - unique
           - not_null
@@ -35,8 +39,10 @@ models:
               values: ['SP001', 'SP002', 'SP003']
 
   - name: remboursement
+    description: "Cleaned repayment data, one row per repayment event."
     columns:
       - name: id_remboursement
+        description: "Unique identifier of the repayment."
         tests:
           - unique
           - not_null
