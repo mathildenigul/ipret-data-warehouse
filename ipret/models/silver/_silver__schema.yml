@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: emprunteur
+    columns:
+      - name: id_emprunteur
+        tests:
+          - unique
+          - not_null
+      - name: cd_type_emprunteur
+        tests:
+          - relationships:
+              to: ref('seed_type_emprunteur')
+              field: cd_type_emprunteur
+      - name: cd_statut_emprunteur
+        tests:
+          - relationships:
+              to: ref('seed_statut_emprunteur')
+              field: cd_statut_emprunteur
+
+  - name: pret
+    columns:
+      - name: id_pret
+        tests:
+          - unique
+          - not_null
+      - name: id_emprunteur
+        tests:
+          - relationships:
+              to: ref('emprunteur')
+              field: id_emprunteur
+      - name: cd_statut_pret
+        tests:
+          - accepted_values:
+              values: ['SP001', 'SP002', 'SP003']
+
+  - name: remboursement
+    columns:
+      - name: id_remboursement
+        tests:
+          - unique
+          - not_null
+      - name: id_pret
+        tests:
+          - relationships:
+              to: ref('pret')
+              field: id_pret
+      - name: mt_rembourse
+        tests:
+          - not_null
