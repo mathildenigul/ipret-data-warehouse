@@ -1,0 +1,5 @@
+cd_mode_remboursement,lb_mode_remboursement
+MR001,Espèces
+MR002,Chèque
+MR003,Virement
+MR004,Prélèvement automatique

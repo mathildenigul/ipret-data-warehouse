@@ -1,0 +1,6 @@
+cd_type_emprunteur,lb_type_emprunteur
+TE001,Etudiant
+TE002,Salarié
+TE003,Retraité
+TE004,Chef d'entreprise
+TE005,Indépendant

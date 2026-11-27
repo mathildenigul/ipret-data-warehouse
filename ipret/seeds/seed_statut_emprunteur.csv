@@ -1,0 +1,5 @@
+cd_statut_emprunteur, lb_statut_emprunteur
+SE001,Actif
+SE002,Suspendu
+SE003,En contentieux
+SE004,Radié

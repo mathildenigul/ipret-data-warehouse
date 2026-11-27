@@ -3,5 +3,6 @@ dbt_packages/
 logs/
 .env
 *.csv
+!ipret/seeds/*.csv
 master_ingestion_0.1/
 *.zip
