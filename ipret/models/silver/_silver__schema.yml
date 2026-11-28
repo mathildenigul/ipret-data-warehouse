@@ -12,13 +12,15 @@ models:
       - name: cd_type_emprunteur
         tests:
           - relationships:
-              to: ref('seed_type_emprunteur')
-              field: cd_type_emprunteur
+              arguments:
+                to: ref('seed_type_emprunteur')
+                field: cd_type_emprunteur
       - name: cd_statut_emprunteur
         tests:
           - relationships:
-              to: ref('seed_statut_emprunteur')
-              field: cd_statut_emprunteur
+              arguments:
+                to: ref('seed_statut_emprunteur')
+                field: cd_statut_emprunteur
 
   - name: pret
     description: "Cleaned loan data: mixed date formats and number formats standardized, exact duplicate loans removed."
@@ -31,12 +33,14 @@ models:
       - name: id_emprunteur
         tests:
           - relationships:
-              to: ref('emprunteur')
-              field: id_emprunteur
+              arguments:
+                to: ref('emprunteur')
+                field: id_emprunteur
       - name: cd_statut_pret
         tests:
           - accepted_values:
-              values: ['SP001', 'SP002', 'SP003']
+              arguments:
+                values: ['SP001', 'SP002', 'SP003']
 
   - name: remboursement
     description: "Cleaned repayment data, one row per repayment event."
@@ -49,8 +53,9 @@ models:
       - name: id_pret
         tests:
           - relationships:
-              to: ref('pret')
-              field: id_pret
+              arguments:
+                to: ref('pret')
+                field: id_pret
       - name: mt_rembourse
         tests:
           - not_null
